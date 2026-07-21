@@ -2,9 +2,26 @@ import cv2
 import mediapipe as mp
 import numpy as np
 import threading
+import sys
+import os
+
+# ---------- 资源路径辅助（兼容打包和开发） ----------
+def resource_path(relative_path):
+    if getattr(sys, 'frozen', False):
+        base_path = sys._MEIPASS
+    else:
+        base_path = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(base_path, relative_path)
+
+# ---------- 重要：设置 MediaPipe 资产目录 ----------
+# 如果是打包后运行，将 MEDIAPIPE_ASSETS_DIR 指向临时目录，这样 mediapipe 能找到 modules 文件夹
+if getattr(sys, 'frozen', False):
+    os.environ['MEDIAPIPE_ASSETS_DIR'] = sys._MEIPASS
 
 # ---------- 手部关键点检测 ----------
 mp_hands = mp.solutions.hands
+
+# 不指定 model_asset_path，让 mediapipe 自己去 assets 目录找
 hands = mp_hands.Hands(
     max_num_hands=1,
     min_detection_confidence=0.7,
@@ -15,6 +32,9 @@ hands = mp_hands.Hands(
 FINGER_TIPS = [4, 8, 12, 16, 20]
 WRIST = 0
 THUMB_POINTS = {1, 2, 3, 4}
+DIRECTION_RATIO_THRESHOLD = 0.7
+RATIO_MARGIN = 0.15
+CONVEX_CHECK_POINTS = [5, 6, 7, 9, 10, 11, 13, 14, 15]
 
 # 方向判断阈值
 DIRECTION_RATIO_THRESHOLD = 0.7

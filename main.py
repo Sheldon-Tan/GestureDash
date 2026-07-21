@@ -10,6 +10,24 @@ from obstacles import (
 )
 from menu import Menu
 
+def resource_path(relative_path):
+    """获取打包后资源的绝对路径"""
+    if getattr(sys, 'frozen', False):
+        # 运行时，PyInstaller 会把资源解压到临时文件夹，路径存在 sys._MEIPASS 里
+        base_path = sys._MEIPASS
+    else:
+        # 开发时，直接使用当前文件的目录
+        base_path = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(base_path, relative_path)
+
+def writable_path(relative_path):
+    """获取 exe 所在目录的可写文件路径（用于保存分数）"""
+    if getattr(sys, 'frozen', False):
+        base_path = os.path.dirname(sys.executable)  # exe 所在的文件夹
+    else:
+        base_path = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(base_path, relative_path)
+
 # ---------- 加分动画 ----------
 class PopupText:
     def __init__(self, x, y, text="+1"):
@@ -32,7 +50,7 @@ class PopupText:
         surf.blit(text_surf, rect)
 
 # ---------- 排行榜存储 ----------
-SCORES_FILE = "highscores.txt"
+SCORES_FILE = writable_path("highscores.txt")
 MAX_SCORES = 10
 
 def load_scores():
