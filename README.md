@@ -1,11 +1,11 @@
-# Stickman Game · A hand-controlled obstacle runner
+# GestureDash · A webcam-controlled stickman runner
 
 <p align="center">
-  <a href="https://github.com/Sheldon-Tan/stickman-game/blob/main/main.py"><img alt="Python · 3.11 - 3.12" src="https://img.shields.io/badge/Python-3.11%20--%203.12-3776AB"></a>
-  <a href="https://github.com/Sheldon-Tan/stickman-game/blob/main/stickman.py"><img alt="Pygame · 2.6.1" src="https://img.shields.io/badge/Pygame-2.6.1-258047"></a>
-  <a href="https://github.com/Sheldon-Tan/stickman-game/blob/main/gesture_control.py"><img alt="MediaPipe · 0.10.21" src="https://img.shields.io/badge/MediaPipe-0.10.21-007E89"></a>
-  <a href="https://github.com/Sheldon-Tan/stickman-game/blob/main/gesture_control.py"><img alt="input · webcam" src="https://img.shields.io/badge/input-webcam-8656BE"></a>
-  <a href="https://github.com/Sheldon-Tan/stickman-game"><img alt="Repository size" src="https://img.shields.io/github/repo-size/Sheldon-Tan/stickman-game"></a>
+  <a href="https://github.com/Sheldon-Tan/GestureDash/blob/main/main.py"><img alt="Python · 3.11 - 3.12" src="https://img.shields.io/badge/Python-3.11%20--%203.12-3776AB"></a>
+  <a href="https://github.com/Sheldon-Tan/GestureDash/blob/main/stickman.py"><img alt="Pygame · 2.6.1" src="https://img.shields.io/badge/Pygame-2.6.1-258047"></a>
+  <a href="https://github.com/Sheldon-Tan/GestureDash/blob/main/gesture_control.py"><img alt="MediaPipe · 0.10.21" src="https://img.shields.io/badge/MediaPipe-0.10.21-007E89"></a>
+  <a href="https://github.com/Sheldon-Tan/GestureDash/blob/main/gesture_control.py"><img alt="input · webcam" src="https://img.shields.io/badge/input-webcam-8656BE"></a>
+  <a href="https://github.com/Sheldon-Tan/GestureDash"><img alt="Repository size" src="https://img.shields.io/github/repo-size/Sheldon-Tan/GestureDash"></a>
 </p>
 
 **English** · [简体中文](README.zh-CN.md)
@@ -32,8 +32,8 @@
 Use a Windows desktop, a webcam and Python 3.12. In PowerShell, run
 
 ```powershell
-git clone https://github.com/Sheldon-Tan/stickman-game.git
-Set-Location stickman-game
+git clone https://github.com/Sheldon-Tan/GestureDash.git
+Set-Location GestureDash
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install pygame==2.6.1 mediapipe==0.10.21 opencv-contrib-python==4.11.0.86 "numpy<2"
 .\.venv\Scripts\python.exe main.py
@@ -68,4 +68,4 @@ Direction is measured from wrist to fingers. Moving your whole hand across the s
 - **Missing `mp.solutions`** — Check that you launched the same virtual environment used above. The code uses MediaPipe 0.10.21. Install only one OpenCV distribution.
 - **Camera window closed after Q** — Q stops capture only and the last command may persist. Close the game window and relaunch.
 
-[Report a gesture issue](https://github.com/Sheldon-Tan/stickman-game/issues/new) with your Python version and the command shown in the camera window. A text description is enough.
+[Report a gesture issue](https://github.com/Sheldon-Tan/GestureDash/issues/new) with your Python version and the command shown in the camera window. A text description is enough.

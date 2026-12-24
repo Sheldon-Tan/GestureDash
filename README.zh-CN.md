@@ -1,11 +1,11 @@
-# Stickman Game · 手势控制火柴人
+# GestureDash · 手势控制火柴人
 
 <p align="center">
-  <a href="https://github.com/Sheldon-Tan/stickman-game/blob/main/main.py"><img alt="Python · 3.11 - 3.12" src="https://img.shields.io/badge/Python-3.11%20--%203.12-3776AB"></a>
-  <a href="https://github.com/Sheldon-Tan/stickman-game/blob/main/stickman.py"><img alt="Pygame · 2.6.1" src="https://img.shields.io/badge/Pygame-2.6.1-258047"></a>
-  <a href="https://github.com/Sheldon-Tan/stickman-game/blob/main/gesture_control.py"><img alt="MediaPipe · 0.10.21" src="https://img.shields.io/badge/MediaPipe-0.10.21-007E89"></a>
-  <a href="https://github.com/Sheldon-Tan/stickman-game/blob/main/gesture_control.py"><img alt="input · webcam" src="https://img.shields.io/badge/input-webcam-8656BE"></a>
-  <a href="https://github.com/Sheldon-Tan/stickman-game"><img alt="Repository size" src="https://img.shields.io/github/repo-size/Sheldon-Tan/stickman-game"></a>
+  <a href="https://github.com/Sheldon-Tan/GestureDash/blob/main/main.py"><img alt="Python · 3.11 - 3.12" src="https://img.shields.io/badge/Python-3.11%20--%203.12-3776AB"></a>
+  <a href="https://github.com/Sheldon-Tan/GestureDash/blob/main/stickman.py"><img alt="Pygame · 2.6.1" src="https://img.shields.io/badge/Pygame-2.6.1-258047"></a>
+  <a href="https://github.com/Sheldon-Tan/GestureDash/blob/main/gesture_control.py"><img alt="MediaPipe · 0.10.21" src="https://img.shields.io/badge/MediaPipe-0.10.21-007E89"></a>
+  <a href="https://github.com/Sheldon-Tan/GestureDash/blob/main/gesture_control.py"><img alt="input · webcam" src="https://img.shields.io/badge/input-webcam-8656BE"></a>
+  <a href="https://github.com/Sheldon-Tan/GestureDash"><img alt="Repository size" src="https://img.shields.io/github/repo-size/Sheldon-Tan/GestureDash"></a>
 </p>
 
 [English](README.md) · **简体中文**
@@ -29,11 +29,11 @@
 
 ## 安装与运行
 
-准备 Windows 桌面环境、摄像头和 Python 3.12，在 PowerShell 中运行下面的命令。如果已经下载并解压了[源码包](https://github.com/Sheldon-Tan/stickman-game/archive/refs/heads/main.zip)，进入 `main.py` 所在目录，从第三行开始。
+准备 Windows 桌面环境、摄像头和 Python 3.12，在 PowerShell 中运行下面的命令。如果已经下载并解压了[源码包](https://github.com/Sheldon-Tan/GestureDash/archive/refs/heads/main.zip)，进入 `main.py` 所在目录，从第三行开始。
 
 ```powershell
-git clone https://github.com/Sheldon-Tan/stickman-game.git
-Set-Location stickman-game
+git clone https://github.com/Sheldon-Tan/GestureDash.git
+Set-Location GestureDash
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install pygame==2.6.1 mediapipe==0.10.21 opencv-contrib-python==4.11.0.86 "numpy<2"
 .\.venv\Scripts\python.exe main.py
@@ -176,7 +176,7 @@ py -3.12 -m venv .venv
 ## 项目结构
 
 ```text
-stickman-game/
+GestureDash/
 ├── main.py                               # 程序入口、状态切换、计分与成绩读写
 ├── gesture_control.py                    # 摄像头采集、手部关键点和手势识别
 ├── stickman.py                           # 角色运动、跳跃和绘制
@@ -271,4 +271,4 @@ stickman-game/
 
 
 
-[反馈手势识别问题](https://github.com/Sheldon-Tan/stickman-game/issues/new)时，请注明 Python 版本和摄像头窗口显示的命令，无需上传个人影像。
+[反馈手势识别问题](https://github.com/Sheldon-Tan/GestureDash/issues/new)时，请注明 Python 版本和摄像头窗口显示的命令，无需上传个人影像。
