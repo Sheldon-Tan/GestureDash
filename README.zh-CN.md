@@ -6,6 +6,7 @@
   <a href="https://github.com/Sheldon-Tan/GestureDash/blob/main/gesture_control.py"><img alt="MediaPipe · 0.10.21" src="https://img.shields.io/badge/MediaPipe-0.10.21-007E89"></a>
   <a href="https://github.com/Sheldon-Tan/GestureDash/blob/main/gesture_control.py"><img alt="input · webcam" src="https://img.shields.io/badge/input-webcam-8656BE"></a>
   <a href="https://github.com/Sheldon-Tan/GestureDash"><img alt="Repository size" src="https://img.shields.io/github/repo-size/Sheldon-Tan/GestureDash"></a>
+  <a href="https://github.com/Sheldon-Tan/GestureDash/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/Sheldon-Tan/GestureDash"></a>
 </p>
 
 [English](README.md) · **简体中文**
@@ -29,13 +30,15 @@
 
 ## 安装与运行
 
+如果玩过旧版，拉取更新前请备份 `highscores.txt`，更新后把它放回 `main.py` 所在目录，即可保留排行榜。
+
 准备 Windows 桌面环境、摄像头和 Python 3.12，在 PowerShell 中运行下面的命令。如果已经下载并解压了[源码包](https://github.com/Sheldon-Tan/GestureDash/archive/refs/heads/main.zip)，进入 `main.py` 所在目录，从第三行开始。
 
 ```powershell
 git clone https://github.com/Sheldon-Tan/GestureDash.git
 Set-Location GestureDash
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install pygame==2.6.1 mediapipe==0.10.21 opencv-contrib-python==4.11.0.86 "numpy<2"
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
 ```
 
@@ -158,7 +161,7 @@ py -3.12 -m venv .venv
 - 碰撞、游戏中按 Esc，以及有分数时正常关闭主窗口，都会触发成绩保存。
 - 成绩从高到低排序，保留前 **10** 条，相同分数可以出现多次。
 - 第一名显示为金色。排行榜为本机记录，没有账号、玩家姓名或在线排名功能。
-- 仓库中的 `highscore.txt` 并不是当前主程序使用的排行榜文件。
+- 首次保存成绩时自动创建文件。个人成绩只留在本机，Git 会忽略它。
 
 需要重置记录时，先退出游戏、备份 `highscores.txt`，再清空该文件即可。程序下次启动会读取清空后的记录。
 
@@ -184,8 +187,7 @@ GestureDash/
 ├── menu.py                               # 主菜单和排行榜界面
 ├── settings.py                           # 窗口、物理、颜色和障碍物参数
 ├── head.png                              # 角色头部图片
-├── highscores.txt                        # 当前版本使用的本地成绩文件
-├── highscore.txt                         # 现有文件，当前主程序未使用
+├── requirements.txt                      # 安装游戏依赖
 ├── convert_head.py                       # 可选的头像转换工具
 ├── hand_landmark_tracking_cpu.binarypb    # 现有手部跟踪资源文件
 ├── main.spec                             # 现有 PyInstaller 打包配置
@@ -272,3 +274,7 @@ GestureDash/
 
 
 [反馈手势识别问题](https://github.com/Sheldon-Tan/GestureDash/issues/new)时，请注明 Python 版本和摄像头窗口显示的命令，无需上传个人影像。
+
+## 许可证
+
+本项目的原创代码采用 [MIT 许可证](LICENSE)。MediaPipe、跟踪图文件 `hand_landmark_tracking_cpu.binarypb` 及其他第三方依赖保留原许可。头像和截图中的美术素材不在代码授权范围内。

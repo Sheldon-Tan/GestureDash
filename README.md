@@ -6,6 +6,7 @@
   <a href="https://github.com/Sheldon-Tan/GestureDash/blob/main/gesture_control.py"><img alt="MediaPipe · 0.10.21" src="https://img.shields.io/badge/MediaPipe-0.10.21-007E89"></a>
   <a href="https://github.com/Sheldon-Tan/GestureDash/blob/main/gesture_control.py"><img alt="input · webcam" src="https://img.shields.io/badge/input-webcam-8656BE"></a>
   <a href="https://github.com/Sheldon-Tan/GestureDash"><img alt="Repository size" src="https://img.shields.io/github/repo-size/Sheldon-Tan/GestureDash"></a>
+  <a href="https://github.com/Sheldon-Tan/GestureDash/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/Sheldon-Tan/GestureDash"></a>
 </p>
 
 **English** · [简体中文](README.zh-CN.md)
@@ -29,13 +30,15 @@
 
 ## Quick start
 
+If you played from an older clone, back up `highscores.txt` before pulling and restore it next to `main.py` afterward.
+
 Use a Windows desktop, a webcam and Python 3.12. In PowerShell, run
 
 ```powershell
 git clone https://github.com/Sheldon-Tan/GestureDash.git
 Set-Location GestureDash
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install pygame==2.6.1 mediapipe==0.10.21 opencv-contrib-python==4.11.0.86 "numpy<2"
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
 ```
 
@@ -59,7 +62,7 @@ Direction is measured from wrist to fingers. Moving your whole hand across the s
 ## How it works
 
 - [gesture_control.py](gesture_control.py) reads camera 0 in a separate thread. It uses hand landmarks to detect a fist, then compares finger directions. A direction needs more than 70% support and a lead of more than 15 percentage points.
-- [main.py](main.py) awards one point per cleared obstacle and saves the top ten scores in `highscores.txt`. Obstacles spawn every two seconds at first. Each point shortens that interval by 20 ms, down to one second at 50 points.
+- [main.py](main.py) awards one point per cleared obstacle and saves the top ten scores in `highscores.txt`. This file is created locally on the first save and ignored by Git. Obstacles spawn every two seconds at first. Each point shortens that interval by 20 ms, down to one second at 50 points.
 - [settings.py](settings.py) holds the tuning parameters. Reduce `OBSTACLE_SPEED` for more reaction time or adjust `JUMP_VEL` to change the jump.
 
 ## Troubleshooting
@@ -69,3 +72,7 @@ Direction is measured from wrist to fingers. Moving your whole hand across the s
 - **Camera window closed after Q** — Q stops capture only and the last command may persist. Close the game window and relaunch.
 
 [Report a gesture issue](https://github.com/Sheldon-Tan/GestureDash/issues/new) with your Python version and the command shown in the camera window. A text description is enough.
+
+## License
+
+The original project code is licensed under the [MIT License](LICENSE). MediaPipe, its tracking graph (`hand_landmark_tracking_cpu.binarypb`) and other dependencies retain their original licenses. The avatar and screenshot artwork are excluded.
